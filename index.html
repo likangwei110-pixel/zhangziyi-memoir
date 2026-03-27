@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Manrope:wght@200;300;400;600;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#3d2f00",
+                        "primary-container": "#d4af37",
+                        "background": "#131314",
+                        "on-surface-variant": "#d0c5af",
+                        "secondary-fixed": "#ffe08c",
+                        "on-primary": "#3c2f00",
+                        "primary": "#f2ca50",
+                        "surface-tint": "#e9c349",
+                        "on-secondary-container": "#f8d575",
+                        "surface-container-lowest": "#0e0e0f",
+                        "surface-container-low": "#1b1b1c",
+                        "secondary-fixed-dim": "#e5c365",
+                        "on-secondary-fixed-variant": "#584400",
+                        "surface-container-high": "#2a2a2b",
+                        "surface-bright": "#39393a",
+                        "on-tertiary-container": "#434546",
+                        "inverse-primary": "#735c00",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-error": "#690005",
+                        "tertiary": "#cecece",
+                        "surface-dim": "#131314",
+                        "secondary": "#e5c365",
+                        "surface-container": "#1f1f20",
+                        "on-primary-fixed": "#241a00",
+                        "outline-variant": "#4d4635",
+                        "primary-fixed": "#ffe088",
+                        "on-background": "#e5e2e3",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface": "#131314",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-variant": "#353436",
+                        "on-error-container": "#ffdad6",
+                        "tertiary-fixed": "#e2e2e2",
+                        "tertiary-container": "#b2b3b3",
+                        "secondary-container": "#745b00",
+                        "inverse-surface": "#e5e2e3",
+                        "inverse-on-surface": "#303031",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-tertiary": "#2f3131",
+                        "on-primary-container": "#554300",
+                        "on-secondary-fixed": "#241a00",
+                        "error": "#ffb4ab",
+                        "surface-container-highest": "#353436",
+                        "outline": "#99907c",
+                        "on-surface": "#e5e2e3",
+                        "on-primary-fixed-variant": "#574500",
+                        "error-container": "#93000a"
+                    },
+                    fontFamily: {
+                        "headline": ["Noto Serif"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    },
+                    borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-shift { background-color: #1b1b1c; }
+        .tonal-shift-right { background-color: #131314; }
+        .tonal-shift-top { background-color: #131314; }
+        .gold-gradient {
+            background: linear-gradient(45deg, #f2ca50 0%, #d4af37 100%);
+        }
+        body {
+            background-color: #131314;
+            color: #e5e2e3;
+            font-family: 'Manrope', sans-serif;
+        }
+        .timeline-item {
+            transition: all 0.4s ease;
+        }
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+        .timeline-item.active {
+            border-left-color: #f2ca50;
+        }
+        .timeline-dot {
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover .timeline-dot {
+            transform: scale(1.3);
+            background: #f2ca50;
+        }
+        .fade-in {
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+    <title>ZHANG ZIYI - The Memoir</title>
+</head>
+<body class="bg-background text-on-surface antialiased overflow-x-hidden">
+    <!-- TopAppBar -->
+    <header class="bg-[#131314]/90 backdrop-blur-xl text-[#d4af37] font-['Noto_Serif'] tracking-widest uppercase fixed top-0 w-full z-50 rounded-none shadow-[0_20px_50px_rgba(0,0,0,0.5)] flex justify-between items-center px-6 md:px-12 h-24">
+        <div class="flex items-center gap-4">
+            <span class="material-symbols-outlined cursor-pointer text-2xl active:scale-95 duration-300" onclick="toggleNav()">menu</span>
+            <h1 class="text-2xl font-bold tracking-[0.2em] text-[#d4af37]">ZHANG ZIYI</h1>
+        </div>
+        <nav class="hidden md:flex gap-10 items-center text-[10px] tracking-[0.3em]">
+            <a class="text-[#f2ca50] border-b border-[#f2ca50] pb-1 cursor-pointer" onclick="showSection('memoir')">THE MEMOIR</a>
+            <a class="text-[#e5e2e3]/60 hover:text-[#f2ca50] transition-colors duration-500 cursor-pointer" onclick="showSection('gallery')">GALLERY</a>
+        </nav>
+        <div class="flex items-center">
+            <span class="material-symbols-outlined cursor-pointer text-2xl active:scale-95 duration-300">search</span>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <aside id="mobileNav" class="fixed inset-0 z-[70] hidden">
+        <div class="absolute inset-0 bg-black/60" onclick="toggleNav()"></div>
+        <div class="absolute left-0 top-0 h-full w-72 bg-[#0e0e0f] p-8 shadow-2xl transform transition-transform duration-300">
+            <div class="mb-10">
+                <h2 class="font-['Manrope'] font-light uppercase tracking-[0.3em] text-[#d4af37] text-xl font-black">MENU</h2>
+            </div>
+            <nav class="flex flex-col space-y-4">
+                <a class="text-[#f2ca50] flex items-center gap-4 py-3 border-l-2 border-[#f2ca50] pl-4" onclick="showSection('memoir'); toggleNav();">
+                    <span class="material-symbols-outlined">auto_stories</span>
+                    <span class="font-['Manrope'] font-light uppercase tracking-[0.2em] text-xs">The Memoir</span>
+                </a>
+                <a class="text-[#e5e2e3]/60 hover:text-[#f2ca50] flex items-center gap-4 py-3 border-l-2 border-transparent hover:border-[#f2ca50] pl-4 transition-all" onclick="showSection('gallery'); toggleNav();">
+                    <span class="material-symbols-outlined">photo_library</span>
+                    <span class="font-['Manrope'] font-light uppercase tracking-[0.2em] text-xs">Gallery</span>
+                </a>
+            </nav>
+        </div>
+    </aside>
+
+    <main class="pt-24 min-h-screen">
+        <!-- THE MEMOIR SECTION -->
+        <section id="memoir" class="py-20 px-6 md:px-20">
+            <div class="max-w-6xl mx-auto">
+                <!-- Hero Header for Memoir -->
+                <div class="text-center mb-16">
+                    <h3 class="font-['Manrope'] text-primary tracking-[0.5em] uppercase text-xs mb-4">THE JOURNEY</h3>
+                    <h2 class="font-['Noto_Serif'] text-5xl md:text-7xl font-bold text-on-surface mb-6">The Memoir</h2>
+                    <p class="font-['Manrope'] text-on-surface-variant max-w-2xl mx-auto text-sm leading-relaxed tracking-wide font-light">
+                        从19岁的银幕初绽到一代宗师，见证章子怡二十余年的光影传奇
+                    </p>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-primary/30 via-primary to-primary/30 transform md:-translate-x-1/2"></div>
+
+                    <!-- 1999 - My Father and Mother -->
+                    <div class="timeline-item relative flex flex-col md:flex-row items-start mb-16 fade-in" style="animation-delay: 0.1s;">
+                        <div class="flex-1 md:pr-12 md:text-right order-2 md:order-1 ml-12 md:ml-0">
+                            <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-all cursor-pointer">
+                                <div class="w-full h-64 mb-4 rounded-lg overflow-hidden">
+                                    <img src="images/我的父亲母亲.jpeg" alt="我的父亲母亲" class="w-full h-full object-contain bg-black"/>
+                                </div>
+                                <h4 class="font-['Noto_Serif'] text-2xl font-bold text-primary mb-2">1999</h4>
+                                <h5 class="font-['Manrope'] text-xl text-on-surface mb-3">《我的父亲母亲》</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-3">
+                                    19岁的章子怡饰演质朴纯真的农村女孩<span class="text-primary font-semibold">招娣</span>，用一双会说话的眼睛诠释了一段跨越时空的纯粹爱情。
+                                </p>
+                                <div class="flex items-center justify-end gap-2">
+                                    <span class="material-symbols-outlined text-primary text-lg">emoji_events</span>
+                                    <span class="text-xs text-primary uppercase tracking-wider">大众电影百花奖 · 最佳女演员</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 z-10 order-1 md:order-2">
+                            <div class="timeline-dot w-8 h-8 rounded-full bg-surface-container border-4 border-primary flex items-center justify-center">
+                                <span class="text-xs font-bold text-primary">19</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 md:pl-12 order-3 hidden md:block"></div>
+                    </div>
+
+                    <!-- 2000 - Crouching Tiger Hidden Dragon -->
+                    <div class="timeline-item relative flex flex-col md:flex-row items-start mb-16 fade-in" style="animation-delay: 0.2s;">
+                        <div class="flex-1 md:pr-12 order-2 md:order-1 hidden md:block"></div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 z-10 order-1 md:order-2">
+                            <div class="timeline-dot w-8 h-8 rounded-full bg-surface-container border-4 border-primary flex items-center justify-center">
+                                <span class="text-xs font-bold text-primary">21</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 md:pl-12 order-3 ml-12 md:ml-0">
+                            <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-all cursor-pointer">
+                                <div class="w-full h-64 mb-4 rounded-lg overflow-hidden">
+                                    <img src="images/卧虎藏龙.jpeg" alt="卧虎藏龙" class="w-full h-full object-contain bg-black"/>
+                                </div>
+                                <h4 class="font-['Noto_Serif'] text-2xl font-bold text-primary mb-2">2000</h4>
+                                <h5 class="font-['Manrope'] text-xl text-on-surface mb-3">《卧虎藏龙》</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-3">
+                                    21岁的她塑造了令人难忘的<span class="text-primary font-semibold">玉娇龙</span>——一个桀骜不驯、追求自由的九门提督之女，在竹林间书写了东方武侠的浪漫传奇。
+                                </p>
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary text-lg">stars</span>
+                                    <span class="text-xs text-primary uppercase tracking-wider">奥斯卡四项大奖 · 走向世界</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2001 - Independent Spirit Award -->
+                    <div class="timeline-item relative flex flex-col md:flex-row items-start mb-16 fade-in" style="animation-delay: 0.3s;">
+                        <div class="flex-1 md:pr-12 md:text-right order-2 md:order-1 ml-12 md:ml-0">
+                            <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-all cursor-pointer">
+                                <div class="w-full h-64 mb-4 rounded-lg overflow-hidden">
+                                    <img src="images/2001 独立精神女配.jpg" alt="美国独立精神奖" class="w-full h-full object-contain bg-black"/>
+                                </div>
+                                <h4 class="font-['Noto_Serif'] text-2xl font-bold text-primary mb-2">2001</h4>
+                                <h5 class="font-['Manrope'] text-xl text-on-surface mb-3">美国独立精神奖</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-3">
+                                    22岁的章子怡凭借玉娇龙一角荣获<span class="text-primary font-semibold">美国独立精神奖最佳女配角</span>，成为首位获此殊荣的华人演员。
+                                </p>
+                                <div class="flex items-center justify-end gap-2">
+                                    <span class="material-symbols-outlined text-primary text-lg">public</span>
+                                    <span class="text-xs text-primary uppercase tracking-wider">国际影坛 · 崭露头角</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 z-10 order-1 md:order-2">
+                            <div class="timeline-dot w-8 h-8 rounded-full bg-surface-container border-4 border-primary flex items-center justify-center">
+                                <span class="text-xs font-bold text-primary">22</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 md:pl-12 order-3 hidden md:block"></div>
+                    </div>
+
+                    <!-- 2002 - Hero -->
+                    <div class="timeline-item relative flex flex-col md:flex-row items-start mb-16 fade-in" style="animation-delay: 0.4s;">
+                        <div class="flex-1 md:pr-12 order-2 md:order-1 hidden md:block"></div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 z-10 order-1 md:order-2">
+                            <div class="timeline-dot w-8 h-8 rounded-full bg-surface-container border-4 border-primary flex items-center justify-center">
+                                <span class="text-xs font-bold text-primary">23</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 md:pl-12 order-3 ml-12 md:ml-0">
+                            <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-all cursor-pointer">
+                                <div class="w-full h-64 mb-4 rounded-lg overflow-hidden">
+                                    <img src="images/如月.gif" alt="英雄" class="w-full h-full object-contain bg-black"/>
+                                </div>
+                                <h4 class="font-['Noto_Serif'] text-2xl font-bold text-primary mb-2">2002</h4>
+                                <h5 class="font-['Manrope'] text-xl text-on-surface mb-3">《英雄》</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-3">
+                                    23岁的她在张艺谋的武侠巨制中饰演<span class="text-primary font-semibold">如月</span>，在红与蓝的色彩美学中演绎了一段忠诚与爱恨交织的故事。
+                                </p>
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary text-lg">palette</span>
+                                    <span class="text-xs text-primary uppercase tracking-wider">视觉史诗 · 华语经典</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2005 - Memoirs of a Geisha -->
+                    <div class="timeline-item relative flex flex-col md:flex-row items-start mb-16 fade-in" style="animation-delay: 0.5s;">
+                        <div class="flex-1 md:pr-12 md:text-right order-2 md:order-1 ml-12 md:ml-0">
+                            <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-all cursor-pointer">
+                                <div class="w-full h-64 mb-4 rounded-lg overflow-hidden">
+                                    <img src="images/艺伎回忆录.jpeg" alt="艺伎回忆录" class="w-full h-full object-contain bg-black"/>
+                                </div>
+                                <h4 class="font-['Noto_Serif'] text-2xl font-bold text-primary mb-2">2005</h4>
+                                <h5 class="font-['Manrope'] text-xl text-on-surface mb-3">《艺伎回忆录》</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-3">
+                                    25岁的章子怡惊艳诠释<span class="text-primary font-semibold">小百合</span>，从渔村少女到京都头牌艺伎，用一个眼神道尽东方女性的坚韧与优雅。
+                                </p>
+                                <div class="flex items-center justify-end gap-2">
+                                    <span class="material-symbols-outlined text-primary text-lg">theater_comedy</span>
+                                    <span class="text-xs text-primary uppercase tracking-wider">金球奖提名 · 好莱坞巅峰</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 z-10 order-1 md:order-2">
+                            <div class="timeline-dot w-8 h-8 rounded-full bg-surface-container border-4 border-primary flex items-center justify-center">
+                                <span class="text-xs font-bold text-primary">25</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 md:pl-12 order-3 hidden md:block"></div>
+                    </div>
+
+                    <!-- 2006 - Oscar Judge -->
+                    <div class="timeline-item relative flex flex-col md:flex-row items-start mb-16 fade-in" style="animation-delay: 0.6s;">
+                        <div class="flex-1 md:pr-12 order-2 md:order-1 hidden md:block"></div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 z-10 order-1 md:order-2">
+                            <div class="timeline-dot w-8 h-8 rounded-full bg-surface-container border-4 border-primary flex items-center justify-center">
+                                <span class="text-xs font-bold text-primary">26</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 md:pl-12 order-3 ml-12 md:ml-0">
+                            <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-all cursor-pointer">
+                                <div class="w-full h-64 mb-4 rounded-lg overflow-hidden">
+                                    <img src="images/奥斯卡颁奖典礼.jpeg" alt="奥斯卡终身评委" class="w-full h-full object-contain bg-black"/>
+                                </div>
+                                <h4 class="font-['Noto_Serif'] text-2xl font-bold text-primary mb-2">2006</h4>
+                                <h5 class="font-['Manrope'] text-xl text-on-surface mb-3">奥斯卡终身评委</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-3">
+                                    26岁的章子怡成为<span class="text-primary font-semibold">奥斯卡终身评委</span>，是获此殊荣最年轻的华人演员之一，见证了华语电影人的国际影响力。
+                                </p>
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary text-lg">verified</span>
+                                    <span class="text-xs text-primary uppercase tracking-wider">奥斯卡学院 · 终身荣誉</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2007 - Golden Globe Nomination -->
+                    <div class="timeline-item relative flex flex-col md:flex-row items-start mb-16 fade-in" style="animation-delay: 0.7s;">
+                        <div class="flex-1 md:pr-12 md:text-right order-2 md:order-1 ml-12 md:ml-0">
+                            <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-all cursor-pointer">
+                                <div class="w-full h-64 mb-4 rounded-lg overflow-hidden">
+                                    <img src="images/金球奖颁奖典礼.jpg" alt="金球奖提名" class="w-full h-full object-contain bg-black"/>
+                                </div>
+                                <h4 class="font-['Noto_Serif'] text-2xl font-bold text-primary mb-2">2007</h4>
+                                <h5 class="font-['Manrope'] text-xl text-on-surface mb-3">金球奖提名</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-3">
+                                    27岁的她凭借《艺伎回忆录》提名<span class="text-primary font-semibold">金球奖剧情类最佳女主角</span>，是首位获得该提名的亚洲女演员。
+                                </p>
+                                <div class="flex items-center justify-end gap-2">
+                                    <span class="material-symbols-outlined text-primary text-lg">trophy</span>
+                                    <span class="text-xs text-primary uppercase tracking-wider">金球奖 · 历史突破</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 z-10 order-1 md:order-2">
+                            <div class="timeline-dot w-8 h-8 rounded-full bg-surface-container border-4 border-primary flex items-center justify-center">
+                                <span class="text-xs font-bold text-primary">27</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 md:pl-12 order-3 hidden md:block"></div>
+                    </div>
+
+                    <!-- 2013 - The Grandmaster -->
+                    <div class="timeline-item relative flex flex-col md:flex-row items-start mb-16 fade-in" style="animation-delay: 0.8s;">
+                        <div class="flex-1 md:pr-12 order-2 md:order-1 hidden md:block"></div>
+                        <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 z-10 order-1 md:order-2">
+                            <div class="timeline-dot w-8 h-8 rounded-full bg-surface-container border-4 border-primary flex items-center justify-center">
+                                <span class="text-xs font-bold text-primary">34</span>
+                            </div>
+                        </div>
+                        <div class="flex-1 md:pl-12 order-3 ml-12 md:ml-0">
+                            <div class="bg-surface-container-low p-6 rounded-xl border border-outline-variant/20 hover:border-primary/40 transition-all cursor-pointer">
+                                <div class="w-full h-64 mb-4 rounded-lg overflow-hidden">
+                                    <img src="images/一代宗师.jpeg" alt="一代宗师" class="w-full h-full object-contain bg-black"/>
+                                </div>
+                                <h4 class="font-['Noto_Serif'] text-2xl font-bold text-primary mb-2">2013</h4>
+                                <h5 class="font-['Manrope'] text-xl text-on-surface mb-3">《一代宗师》</h5>
+                                <p class="text-on-surface-variant text-sm leading-relaxed mb-3">
+                                    历经十年磨砺，章子怡塑造了<span class="text-primary font-semibold">宫二</span>——六十四手宫家二小姐，在雪地里写下了"念念不忘，必有回响"的武林绝唱。
+                                </p>
+                                <div class="flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-primary text-lg">local_fire_department</span>
+                                    <span class="text-xs text-primary uppercase tracking-wider">巅峰之作 · 一代宗师</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Interactive Summary -->
+                <div class="mt-20 text-center">
+                    <div class="inline-flex items-center gap-4 p-6 bg-surface-container-low rounded-xl border border-primary/30">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-primary">24+</div>
+                            <div class="text-xs text-on-surface-variant uppercase tracking-wider">年演艺生涯</div>
+                        </div>
+                        <div class="w-px h-12 bg-primary/30"></div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-primary">12</div>
+                            <div class="text-xs text-on-surface-variant uppercase tracking-wider">经典角色</div>
+                        </div>
+                        <div class="w-px h-12 bg-primary/30"></div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-primary">50+</div>
+                            <div class="text-xs text-on-surface-variant uppercase tracking-wider">奖项荣誉</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION -->
+        <section id="gallery" class="py-20 px-6 md:px-20 hidden">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-12">
+                    <h3 class="font-['Manrope'] text-primary tracking-[0.5em] uppercase text-xs mb-4">THE AWARD RETROSPECTIVE</h3>
+                    <h2 class="font-['Noto_Serif'] text-5xl md:text-7xl font-bold text-on-surface mb-6">Gilded Moments</h2>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="aspect-[3/4] bg-surface-container-low overflow-hidden rounded-xl">
+                        <img alt="The Grandmaster still" class="w-full h-full object-cover" src="images/grandmaster.jpg"/>
+                    </div>
+                    <div class="aspect-[3/4] bg-surface-container-low overflow-hidden rounded-xl">
+                        <img alt="Memoirs of a Geisha poster" class="w-full h-full object-cover" src="images/geisha.jpg"/>
+                    </div>
+                    <div class="aspect-[3/4] bg-surface-container-low overflow-hidden rounded-xl">
+                        <img alt="Zhang Ziyi at Oscar Night" class="w-full h-full object-cover" src="images/oscar.jpg"/>
+                    </div>
+                    <div class="aspect-[3/4] bg-surface-container-low overflow-hidden rounded-xl">
+                        <img alt="Zhang Ziyi at Golden Globes" class="w-full h-full object-cover" src="images/goldenglobes.jpg"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-20 px-6 md:px-12 flex flex-col items-center gap-8 bg-[#0e0e0f] tonal-shift-top font-['Manrope'] text-[10px] tracking-[0.15em] uppercase text-[#d4af37]">
+        <div class="flex flex-col md:flex-row gap-8 md:gap-20 text-center md:text-left">
+            <a class="text-[#e5e2e3]/30 hover:text-[#e5e2e3] transition-opacity" href="#">Privacy Policy</a>
+            <a class="text-[#e5e2e3]/30 hover:text-[#e5e2e3] transition-opacity" href="#">Terms of Service</a>
+            <a class="text-[#e5e2e3]/30 hover:text-[#e5e2e3] transition-opacity" href="#">Press Kit</a>
+        </div>
+        <div class="opacity-50 text-[#d4af37] text-lg font-black tracking-[0.4em]">
+            ZHANG ZIYI
+        </div>
+        <p class="text-[#e5e2e3]/30">© MMXXIV ZHANG ZIYI. ALL RIGHTS RESERVED.</p>
+    </footer>
+
+    <script>
+        // Navigation toggle for mobile
+        function toggleNav() {
+            const nav = document.getElementById('mobileNav');
+            nav.classList.toggle('hidden');
+        }
+
+        // Show section function
+        function showSection(sectionId) {
+            const sections = ['memoir', 'gallery'];
+            sections.forEach(id => {
+                const section = document.getElementById(id);
+                if (section) {
+                    if (id === sectionId) {
+                        section.classList.remove('hidden');
+                    } else {
+                        section.classList.add('hidden');
+                    }
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+        });
+
+        // Scroll to memoir section by default
+        document.addEventListener('DOMContentLoaded', () => {
+            showSection('memoir');
+        });
+    </script>
+</body>
+</html>
